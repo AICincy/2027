@@ -15,13 +15,14 @@ Run these commands from the repository root.
 - `python3 -m venv .venv` creates the environment if it is missing. Use Python 3.14 or later.
 - `source .venv/bin/activate` activates it in Bash.
 - `python --version` checks the active interpreter. The existing environment uses Python 3.14.4.
-- `python -m pip install -e '.[dev]'` installs the package in editable mode with Ruff.
+- Follow the [development setup](README.md#develop) to install the pinned tools and the editable package. Update `requirements-dev.lock` when changing dependencies.
+- `python -m pip install -e '.[dev]'` resolves the development dependencies without the lockfile.
 - `python -m pip check` checks installed packages for dependency conflicts.
 - `python -m ai_workspace` prints the Python version, environment type, and interpreter path. It runs from the repository root without an install.
 
 ## Coding Style
 
-Follow PEP 8 with four spaces per indentation level. Use `snake_case` for modules, functions, and variables, `PascalCase` for classes, and `UPPER_CASE` for constants. Run `ruff check .` and `ruff format --check .` to check the code. Use `ruff format .` to apply formatting.
+Follow PEP 8 with four spaces per indentation level. Use `snake_case` for modules, functions, and variables, `PascalCase` for classes, and `UPPER_CASE` for constants. Run `ruff check .` and `ruff format --check .` to check the code. Use `ruff format .` to apply formatting. Run `python -m mypy` to check types in the package and tests.
 
 ## Testing
 
@@ -31,6 +32,6 @@ Run `python -m unittest discover -v`. Cover normal and failure cases for new beh
 
 ## Commits and Pull Requests
 
-No Git history is available to establish a message convention. Use short, imperative subjects such as `Reject empty input`. Keep each commit focused on one change.
+Use short, imperative subjects such as `Reject empty input`. Keep each commit focused on one change.
 
 In pull requests, explain the problem and the change, link relevant issues, and include the commands you ran and their results. Add before-and-after examples for changes to visible output.

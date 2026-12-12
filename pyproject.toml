@@ -6,6 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "ai-workspace"
 version = "0.1.0"
 description = "Report the Python environment used by the AI workspace."
+readme = "README.md"
 requires-python = ">=3.14"
 dependencies = []
 
